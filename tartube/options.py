@@ -1556,22 +1556,27 @@ class OptionsParser(object):
                     options_list.append('"' + ttutils.to_string(value) + '"')
 
             elif option_holder_obj.name == 'cookies_path':
-                cookies_path = copy_dict[option_holder_obj.name]
-                options_list.append('--cookies')
-                # If no path is specified, use a standard location for the
-                #   cookie jar (otherwise youtube-dl will write it to
-                #   ../tartube/tartube)
-                if cookies_path == '':
-                    options_list.append(
-                        os.path.abspath(
-                            os.path.join(
-                                self.app_obj.data_dir,
-                                self.app_obj.cookie_file_name,
+                # If the user has chosen a browser to extract cookies from,
+                #   don't also pass the cookie jar file. yt-dlp loads the jar
+                #   first and then falls back to it, so the browser cookies
+                #   end up unused (Git #807)
+                if copy_dict['cookies_from_browser'] == '':
+                    cookies_path = copy_dict[option_holder_obj.name]
+                    options_list.append('--cookies')
+                    # If no path is specified, use a standard location for the
+                    #   cookie jar (otherwise youtube-dl will write it to
+                    #   ../tartube/tartube)
+                    if cookies_path == '':
+                        options_list.append(
+                            os.path.abspath(
+                                os.path.join(
+                                    self.app_obj.data_dir,
+                                    self.app_obj.cookie_file_name,
+                                ),
                             ),
-                        ),
-                    )
-                else:
-                    options_list.append(cookies_path)
+                        )
+                    else:
+                        options_list.append(cookies_path)
 
             elif option_holder_obj.name == 'trim_filenames':
                 length = copy_dict[option_holder_obj.name]
