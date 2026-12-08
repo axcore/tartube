@@ -742,7 +742,7 @@ class ProcessManager(threading.Thread):
                     ),
                 )
 
-            with open(clips_file, 'w') as fh:
+            with open(clips_file, 'w', encoding='utf-8') as fh:
                 fh.write('\n'.join(line_list))
 
             # Prepare the FFmpeg command to concatenate the clips together
