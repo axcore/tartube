@@ -8352,7 +8352,7 @@ class ClipDownloader(object):
                 for confirmed_path in confirmed_list:
                     line_list.append('file \'' + confirmed_path + '\'')
 
-                with open(clips_file, 'w') as fh:
+                with open(clips_file, 'w', encoding='utf-8') as fh:
                     fh.write('\n'.join(line_list))
 
                 # Prepare the FFmpeg command to concatenate the clips together
