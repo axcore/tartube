@@ -1557,20 +1557,27 @@ class OptionsParser(object):
 
             elif option_holder_obj.name == 'cookies_path':
                 cookies_path = copy_dict[option_holder_obj.name]
-                options_list.append('--cookies')
-                # If no path is specified, use a standard location for the
-                #   cookie jar (otherwise youtube-dl will write it to
-                #   ../tartube/tartube)
-                if cookies_path == '':
-                    options_list.append(
-                        os.path.abspath(
-                            os.path.join(
-                                self.app_obj.data_dir,
-                                self.app_obj.cookie_file_name,
-                            ),
-                        ),
-                    )
-                else:
+#               options_list.append('--cookies')
+#               # If no path is specified, use a standard location for the
+#               #   cookie jar (otherwise youtube-dl will write it to
+#               #   ../tartube/tartube)
+#               if cookies_path == '':
+#                   options_list.append(
+#                       os.path.abspath(
+#                           os.path.join(
+#                               self.app_obj.data_dir,
+#                               self.app_obj.cookie_file_name,
+#                           ),
+#                       ),
+#                   )
+#               else:
+#                   options_list.append(cookies_path)
+
+#               # Git #807: the compulsory --cookies argument is making
+#               #   --cookies-from-browser not work as expected; make it an
+#               #   optional argument
+                if cookies_path != '':
+                    options_list.append('--cookies')
                     options_list.append(cookies_path)
 
             elif option_holder_obj.name == 'trim_filenames':

@@ -1,9 +1,21 @@
 Tartube - The Easy Way To Download and Watch Videos
 ===================================================
-Works with YouTube, Twitch, Odysee, and hundreds of other sites
----------------------------------------------------------------
-Download Tartube from `trustworthy websites <https://github.com/axcore/tartube/releases>`__ - not fake ones!
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. |readme_websites| image:: icons/readme/readme_websites.png
+   :width: 32px
+   :height: 32px
+.. |readme_human| image:: icons/readme/readme_human.png
+   :width: 32px
+   :height: 32px
+.. |readme_warning| image:: icons/readme/readme_warning.png
+   :width: 32px
+   :height: 32px
+
+|readme_websites| Works with YouTube, Twitch, Odysee, and hundreds of other sites
+
+|readme_human| Tartube is 100% human-generated code - no AI has been used!
+
+|readme_warning| Download Tartube from `trustworthy websites <https://github.com/axcore/tartube/releases>`__ - not fake ones!
 
 .. image:: screenshots/screenshot.png
   :alt: Tartube screenshot
@@ -46,7 +58,7 @@ Problems can be reported at `our GitHub page <https://github.com/axcore/tartube/
 
 Stable release: **v2.5.253 (27 Oct 2026)**
 
-Development release: **v2.5.253 (27 Oct 2026)**
+Development release: **v2.5.260 (17 Dec 2026)**
 
 Official packages (also available from the `Github release page <https://github.com/axcore/tartube/releases>`__):
 

@@ -6289,7 +6289,7 @@ class OptionsEditWin(GenericEditWin):
             _('_Cookies'),
             inner_notebook,
         )
-        grid_width = 3
+        grid_width = 4
 
         # Cookies options
         self.add_label(grid,
@@ -6310,6 +6310,10 @@ class OptionsEditWin(GenericEditWin):
         grid.attach(reset_button, 2, 1, 1, 1)
         # (Signal connect appears below)
 
+        clear_button = Gtk.Button(_('Clear'))
+        grid.attach(clear_button, 3, 1, 1, 1)
+        # (Signal connect appears below)
+
         entry = self.add_entry(grid,
             None,
             0, 2, grid_width, 1,
@@ -6317,21 +6321,24 @@ class OptionsEditWin(GenericEditWin):
         entry.set_editable(False)
         self.add_tooltip('--cookies FILE', label, entry)
 
-        init_path = self.retrieve_val('cookies_path')
-        if init_path == '':
+#       init_path = self.retrieve_val('cookies_path')
+#       if init_path == '':
+#
+#           entry.set_text(
+#               os.path.abspath(
+#                   os.path.join(
+#                       self.app_obj.data_dir,
+#                       self.app_obj.cookie_file_name,
+#                   ),
+#               ),
+#           )
+#
+#       else:
+#
+#           entry.set_text(init_path)
 
-            entry.set_text(
-                os.path.abspath(
-                    os.path.join(
-                        self.app_obj.data_dir,
-                        self.app_obj.cookie_file_name,
-                    ),
-                ),
-            )
-
-        else:
-
-            entry.set_text(init_path)
+        # Git #807 - the --cookies option is not compulsory any more
+        entry.set_text(self.retrieve_val('cookies_path'))
 
         # (Signal connects from above)
         set_button.connect(
@@ -6344,6 +6351,11 @@ class OptionsEditWin(GenericEditWin):
             self.on_cookies_reset_button_clicked,
             entry,
         )
+        clear_button.connect(
+            'clicked',
+            self.on_cookies_clear_button_clicked,
+            entry,
+        )
 
         # (To avoid messing up the neat format of the rows above, add a
         #   secondary grid, and put the next set of widgets inside it)
@@ -6354,7 +6366,7 @@ class OptionsEditWin(GenericEditWin):
             '<u>' + _('Cookie options') + '</u>' + self.ytdlp_only(),
             0, 0, 1, 1,
         )
-            
+
         if not self.app_obj.simple_options_flag:
 
             checkbutton = self.add_checkbutton(grid2,
@@ -6575,9 +6587,9 @@ class OptionsEditWin(GenericEditWin):
                 entry3,
                 entry4,
             )
-            
+
         else:
-            
+
             combo.connect(
                 'changed',
                 self.setup_files_cookies_tab_update,
@@ -6598,7 +6610,7 @@ class OptionsEditWin(GenericEditWin):
                 None,
                 None,
             )
-        
+
 
     def setup_files_cookies_tab_update(self, widget, checkbutton=None,
     entry=None, combo=None, combo2=None, entry2=None, entry3=None):
@@ -9410,7 +9422,12 @@ class OptionsEditWin(GenericEditWin):
 
         """
 
-        self.edit_dict['cookies_path'] = ''
+        self.edit_dict['cookies_path'] = os.path.abspath(
+            os.path.join(
+                self.app_obj.data_dir,
+                self.app_obj.cookie_file_name,
+            ),
+        )
         entry.set_text(
             os.path.abspath(
                 os.path.join(
@@ -9419,6 +9436,22 @@ class OptionsEditWin(GenericEditWin):
                 ),
             ),
         )
+
+
+    def on_cookies_clear_button_clicked(self, button, entry):
+
+        """Called by callback in self.setup_files_cookies_tab().
+
+        Args:
+
+            button (Gtk.Button): The widget clicked
+
+            entry (Gtk.Entry): Another widget to be modified by this function
+
+        """
+
+        self.edit_dict['cookies_path'] = ''
+        entry.set_text('')
 
 
     def on_cookies_ytdlp_entry_changed(self, widget, entry, combo, \

@@ -15,3 +15,6 @@ In Tartube's main window, click Help > About
 
 ### If your bug report is "I can't download this video", please provide a link to the video
 This will save a lot of time!
+
+### AI-generated submissions cannot be accepted
+Sorry for the inconvenience!

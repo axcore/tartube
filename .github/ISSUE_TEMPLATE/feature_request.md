@@ -11,3 +11,5 @@ Perhaps your feature request has already been implemented. The most recent versi
 ### Please read the README
 Perhaps your feature request is already possible
 
+### AI-generated submissions cannot be accepted
+Sorry for the inconvenience!
